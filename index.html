@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Surprise for You ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #ff3366;
+            --primary-hover: #e62050;
+            --secondary: #fff0f3;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #ffcfdf, #fec8d8, #e0c3fc, #b0f3f1);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+        }
+
+        /* Glassmorphism Container */
+        .container {
+            background: var(--glass-bg);
+            padding: 3rem 2rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            width: 90%;
+            max-width: 550px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.5s ease;
+        }
+
+        .container.error-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        .container:not(.hidden) {
+            animation: fadeIn 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        .hidden { display: none !important; }
+
+        h1, h2 { 
+            color: var(--primary); 
+            margin-bottom: 1rem; 
+            font-family: 'Dancing Script', cursive; 
+            font-size: 2.8rem;
+            flex-shrink: 0; 
+            text-shadow: 1px 1px 2px rgba(255,51,102,0.1);
+        }
+
+        p { 
+            margin-bottom: 1.5rem; 
+            line-height: 1.6; 
+            font-size: 1rem; 
+            color: var(--text-light);
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 51, 102, 0.3);
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            flex-shrink: 0;
+            letter-spacing: 0.5px;
+        }
+
+        button:hover {
+            background: var(--primary-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(255, 51, 102, 0.5);
+        }
+
+        /* Custom Audio Player Styling */
+        audio {
+            width: 100%;
+            margin-top: 15px;
+            border-radius: 30px;
+            outline: none;
+        }
+
+        audio::-webkit-media-controls-panel {
+            background-color: var(--secondary);
+        }
+        audio::-webkit-media-controls-play-button,
+        audio::-webkit-media-controls-mute-button {
+            background-color: rgba(255, 51, 102, 0.1);
+            border-radius: 50%;
+        }
+
+        /* Password Screen Specifics */
+        .password-box {
+            border: 2px dashed #ffb3c6;
+            padding: 30px;
+            border-radius: 20px;
+            background: #ffffff;
+            margin-top: 10px;
+        }
+
+        input[type="password"] {
+            width: 100%;
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px solid #ffb3c6;
+            font-size: 1.2rem;
+            text-align: center;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary);
+            transition: all 0.3s;
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+
+        input[type="password"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(255, 51, 102, 0.2);
+        }
+
+        .error-msg {
+            color: red;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+            font-weight: 600;
+        }
+
+        /* Game Grid */
+        .game-grid { 
+            display: grid; 
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 15px; 
+            margin-top: 10px; 
+        }
+        
+        .card { 
+            aspect-ratio: 1; 
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 2rem; 
+            cursor: pointer; 
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .card.flipped { 
+            background-color: white; 
+            border: 2px solid var(--primary); 
+            transform: rotateY(180deg); 
+            box-shadow: 0 8px 15px rgba(255, 51, 102, 0.2);
+        }
+
+        /* Reasons Accordion */
+        #reasons-list { 
+            overflow-y: auto; 
+            max-height: 45vh; 
+            padding-right: 10px; 
+            margin-bottom: 10px;
+        }
+
+        .reason-item { 
+            background: rgba(255, 255, 255, 0.8); 
+            margin: 10px 0; 
+            padding: 15px 20px; 
+            border-radius: 15px; 
+            cursor: pointer; 
+            border: 1px solid var(--secondary); 
+            text-align: left; 
+            transition: all 0.3s ease;
+        }
+
+        .reason-item:hover {
+            transform: scale(1.02);
+            border-color: var(--primary);
+        }
+
+        .reason-title { font-weight: 600; color: var(--primary); font-size: 1.05rem; }
+        
+        .reason-desc { 
+            max-height: 0; 
+            overflow: hidden; 
+            transition: max-height 0.5s ease, margin-top 0.3s ease; 
+            font-size: 0.95rem; 
+            color: var(--text-light); 
+        }
+
+        .reason-item.active {
+            background: white;
+            border-left: 5px solid var(--primary);
+        }
+
+        .reason-item.active .reason-desc { 
+            max-height: 150px; 
+            margin-top: 10px; 
+        }
+
+        /* Scrollable Text Area (Letter & Poem) */
+        .text-content {
+            text-align: left;
+            white-space: pre-line;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6rem;
+            color: #4a4a4a;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 51, 102, 0.2);
+            overflow-y: auto; 
+            max-height: 40vh; 
+            margin-bottom: 15px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 51, 102, 0.4); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        /* Poem Navigation */
+        .chapter-header { font-weight: 700; color: var(--primary); font-size: 2rem; margin-bottom: 15px; text-align: center; }
+        .chapter-progress { font-size: 0.85rem; color: #888; margin-top: 10px; text-align: center; font-weight: 600; }
+        .nav-buttons { display: flex; justify-content: space-between; gap: 15px; margin-top: 10px; flex-shrink: 0; }
+        .nav-buttons button { padding: 12px 20px; font-size: 0.95rem; width: 48%; }
+        #btn-prev { background: #e0e0e0; color: #555; box-shadow: none; }
+        #btn-prev:hover { background: #d0d0d0; transform: translateY(-3px); }
+
+        /* Video Section */
+        .video-wrapper { 
+            position: relative; 
+            padding-bottom: 56.25%; 
+            height: 0; 
+            overflow: hidden; 
+            border-radius: 20px; 
+            margin-top: 15px; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border: 3px solid white;
+        }
+        .video-wrapper video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; object-fit: cover; }
+        
+    </style>
+</head>
+<body>
+
+    <div id="screen-login" class="container">
+        <div class="password-box">
+            <h1>Enter the secret code</h1>
+            <input type="password" id="secret-code" placeholder="••••••••" onkeypress="handleEnter(event)">
+            <p id="error-msg" class="error-msg">Incorrect password, please try again my love.</p>
+            <button onclick="checkPassword()">Enter</button>
+        </div>
+    </div>
+
+    <div id="screen-welcome" class="container hidden">
+        <h1 style="font-size: 3rem;">Welcome my love ❤️</h1>
+        <p style="font-size: 1.2rem;">Enjoy your stay. I prepared a little something for you.</p>
+        <button onclick="showScreen('screen-game')">Start ➜</button>
+    </div>
+
+    <div id="screen-game" class="container hidden">
+        <h2 style="font-family: 'Poppins', sans-serif; font-size: 1.8rem;">Match the Emoji</h2>
+        <div class="game-grid" id="grid"></div>
+        <p style="margin-top: 25px; font-weight: 600;">Moves: <span id="move-count" style="color: var(--primary); font-size: 1.2rem;">0</span></p>
+    </div>
+
+    <div id="screen-reasons" class="container hidden">
+        <h2 style="font-family: 'Poppins', sans-serif; font-size: 1.6rem;">7 Reasons Why I Love You</h2>
+        <p style="font-size: 0.85rem; margin-bottom: 10px;">(Click them all to unlock my letter)</p>
+        <div id="reasons-list"></div>
+        <button id="next-to-letter" class="hidden" onclick="showScreen('screen-letter')">Read my letter ➜</button>
+    </div>
+
+    <div id="screen-letter" class="container hidden">
+        <h2>To my love of my life</h2>
+        <div class="text-content" id="final-letter"></div>
+        
+        <p style="font-size: 0.85rem; margin: 10px 0 0 0; font-weight: bold; color: var(--primary);">Play my background music for you:</p>
+        <audio id="bg-music" controls loop>
+            <source src="Kyle Raphael - Libu-libong buwan (uuwian) (Official Lyric Video).mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+
+        <button onclick="showScreen('screen-poem')">May isa pa.. ➜</button>
+    </div>
+
+    <div id="screen-poem" class="container hidden">
+        <h2 style="font-size: 2.2rem;">Para sa'yo sinta..</h2>
+        <div class="text-content" style="text-align: center; min-height: 200px;">
+            <div id="chapter-title" class="chapter-header"></div>
+            <div id="chapter-text">Loading tula...</div>
+        </div>
+        
+        <p style="font-size: 0.85rem; margin-bottom: 5px; font-weight: bold; color: var(--primary);">Pakinggan ang aking malayang tula</p>
+        <audio id="chapter-audio" controls>
+            <source src="" type="audio/mpeg">
+        </audio>
+
+        <div class="chapter-progress" id="chapter-progress">1 / 7</div>
+        
+        <div class="nav-buttons">
+            <button id="btn-prev" onclick="changeChapter(-1)">⬅ Back</button>
+            <button id="btn-next" onclick="changeChapter(1)">Next ➡</button>
+        </div>
+        <button id="btn-to-video" class="hidden" style="width: 100%; margin-top: 15px;" onclick="showScreen('screen-video')">Ikaw na yan eh</button>
+    </div>
+
+    <div id="screen-video" class="container hidden">
+        <h2>My last song dedicated for you, hope you like it ^^</h2>
+        <div class="video-wrapper">
+            <video controls>
+                <source src="videoplayback.mp4" type="video/mp4">
+            </video>
+        </div>
+        <p style="text-align: center; margin-top: 20px; font-weight: 700; color: var(--primary); font-size: 2rem; font-family: 'Dancing Script', cursive;">I love you always!</p>
+    </div>
+
+    <script>
+        
+        const correctPassword = "iloveyoupo";
+
+        function checkPassword() {
+            const input = document.getElementById('secret-code').value.toLowerCase().trim();
+            const errorMsg = document.getElementById('error-msg');
+            const loginContainer = document.getElementById('screen-login');
+
+            if(input === correctPassword) {
+                errorMsg.style.display = 'none';
+                showScreen('screen-welcome');
+            } else {
+                errorMsg.style.display = 'block';
+                loginContainer.classList.add('error-shake');
+                setTimeout(() => {
+                    loginContainer.classList.remove('error-shake');
+                }, 400);
+            }
+        }
+
+        
+        function handleEnter(e) {
+            if(e.key === 'Enter') {
+                checkPassword();
+            }
+        }
+
+        
+        const bgMusic = document.getElementById('bg-music');
+        const chapterAudio = document.getElementById('chapter-audio');
+
+        
+        chapterAudio.addEventListener('play', () => {
+            if (!bgMusic.paused) {
+                bgMusic.pause();
+            }
+        });
+
+        
+        function showScreen(screenId) {
+            document.querySelectorAll('.container').forEach(c => c.classList.add('hidden'));
+            document.getElementById(screenId).classList.remove('hidden');
+            
+            if(screenId === 'screen-game') initGame();
+            if(screenId === 'screen-reasons') initReasons();
+            if(screenId === 'screen-letter') initLetter();
+            if(screenId === 'screen-poem') loadChapter();
+            
+            
+            if(screenId === 'screen-video') {
+                bgMusic.pause();
+                chapterAudio.pause();
+            }
+        }
+
+        
+        const emojis = ['❤️', '💖', '✨', '🌸', '🎁', '🧸', '🌹', '💎'];
+        let cards = [...emojis, ...emojis], flippedCards = [], matchedPairs = 0, moves = 0;
+
+        function initGame() {
+            const grid = document.getElementById('grid');
+            cards.sort(() => Math.random() - 0.5);
+            grid.innerHTML = ''; matchedPairs = 0; moves = 0;
+            document.getElementById('move-count').innerText = moves;
+            cards.forEach((emoji) => {
+                const card = document.createElement('div');
+                card.classList.add('card'); 
+                card.dataset.emoji = emoji; 
+                card.innerText = '❓';
+                card.onclick = () => flipCard(card); 
+                grid.appendChild(card);
+            });
+        }
+
+        function flipCard(card) {
+            if (flippedCards.length < 2 && !card.classList.contains('flipped')) {
+                card.classList.add('flipped'); 
+                card.innerText = card.dataset.emoji; 
+                flippedCards.push(card);
+                
+                if (flippedCards.length === 2) { 
+                    moves++; 
+                    document.getElementById('move-count').innerText = moves; 
+                    checkMatch(); 
+                }
+            }
+        }
+
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            if (card1.dataset.emoji === card2.dataset.emoji) {
+                matchedPairs++; 
+                flippedCards = [];
+                if (matchedPairs === emojis.length) {
+                    setTimeout(() => { showScreen('screen-reasons'); }, 800);
+                }
+            } else {
+                setTimeout(() => { 
+                    card1.classList.remove('flipped'); 
+                    card2.classList.remove('flipped'); 
+                    card1.innerText = '❓'; 
+                    card2.innerText = '❓'; 
+                    flippedCards = []; 
+                }, 1000);
+            }
+        }
+
+        
+        const reasons = [
+            { t: "1", d: "Ang kabusilakan ng iyong puso at ang iyong pananampalataya sa ating tagapaglikha." }, 
+            { t: "2", d: "Tinanggap mo ako kung sino at kung ano lang ako" }, 
+            { t: "3", d: "Ang iyong pagiging totoo sa iyong sarile " },
+            { t: "4", d: "Ang iyong pagiging matyaga at pag susumikap." },
+            { t: "5", d: "Eto ang hindi mawawala lalo't sa iyong kurso, Ang iyong pagmamalasakit sa ibang tao." },
+            { t: "6", d: "Ang iyong pagmamahal sa mga magulang at pamilya mo." },
+            { t: "7", d: "‎At sa pang huli ay ang iyong kagandahan at kakyutan" }
+        ];
+        
+        let revealedReasons = 0;
+        
+        function initReasons() {
+            const list = document.getElementById('reasons-list'); 
+            list.innerHTML = ''; 
+            revealedReasons = 0;
+            document.getElementById('next-to-letter').classList.add('hidden');
+
+            reasons.forEach(r => {
+                const div = document.createElement('div'); 
+                div.className = 'reason-item';
+                div.innerHTML = `<div class="reason-title">❤️ Reason ${r.t}</div><div class="reason-desc">${r.d}</div>`;
+                
+                div.onclick = () => { 
+                    if(!div.classList.contains('active')) { 
+                        div.classList.add('active'); 
+                        revealedReasons++; 
+                        if(revealedReasons === reasons.length) {
+                            setTimeout(() => {
+                                document.getElementById('next-to-letter').classList.remove('hidden');
+                            }, 500);
+                        } 
+                    } 
+                };
+                list.appendChild(div);
+            });
+        }
+
+        
+        const loveLetterParagraphs = [
+            "Ang karugtong na linalaman ng aking dinarama",
+
+            "Magandang Araw sinta, sana ay basahin at magustuhan mo itong maiksing menseha ko para sa iyo hehehe.",
+            "Una sa lahat Maligayang Kaarawan sa napakaralag at pinakamamahal kong sintang binibini🥳🫶🏻.",
+            "Naway mag patuloy ang sunod na kabata ng iyong Ika dalawangput dalawang taon ng iyong pamumuhay ng ligtas, mapayapa at masagana.",
+            "Hindi mo man ako kapiling ngayon sa iyong kaarawan, naway maramdaman mo pa'rin ang aking pagmamahal sa pamamagitan ng mga ginawa kong ito para sayo at malaman mo kung gaano ka kahalaga sa'kin sinta.",
+            "Na balang Araw tayo'y mag sasama at mag mamahalan nang wala ng pumapagitan na screen, pero sa ngayon tayo'y mag tiis muna ng pansamantala at hindi naman ito mag tatagal😽.",
+            "Ikaw ay aking pinakamamahal na hindi kona kayang tumingin pa sa hinaharap ng mag isa at hindi ikaw ang kapiling, ikaw ang nag paramdam sa'kin na hindi walang saysay ang aking pag ka buhay sa mundong ito.",
+            "Pinaramdam mo sa'kin kung gaano ako kahalaga, ibinalik mo ang mga ngiteng nawawala sa aking muka simula nung tayo'y nag kakamaigihan.",
+            "Ikaw ang taong aking pakamamahalin ng tunay at lubos, sobrang pasalamat ako na dumating ka sa buhay ko nang hindi ko inaakala.",
+            "Na mapapaisip nalang talaga ako na ang swerte kona kung ika'y aking makakapiling hanggang sa pagtanda at pang habang buhay, maraming salamat sa itaas na ikaw ay kaniyang pinadala sa mundong ibabaw.",
+            "Maraming salamat po Ama na iyong sinagot ang aking matagal nang dinadalangin, at pangakong hindi kona po kayo bibiguin pang muli.",
+            "Dito kona muna ito wawakasan, upang makapag patuloy kana sa sunod na kabanata ng website na ito.",
+            "At sana'y magustuhan mopo ito, Iloveyou so much po Aliah Mayumi P. Rubias 😽😽."
+        ];
+
+        function initLetter() {
+            document.getElementById('final-letter').innerHTML = loveLetterParagraphs.join("<br><br>");
+        }
+
+        
+        const poemChapters = [
+            { title: "Ikaw yung dasal na hindi ko namalayang sinagot na pala", text: " ", audioSrc: "chapter1.mp4" },
+            { title: "you did not just change my days… you changed the way I see my future", text: " ", audioSrc: "chapter2.mp4" },
+            { title: "i choose you not only when its easy, but especially when its hard", text: ".", audioSrc: "chapter3.mp4" },
+            { title: "you are not just someone I love, you are the person I refuse to lose", text: "", audioSrc: "chapter4.mp4" },
+            { title: "‎loving you feels like finally coming home to myself", text: " ‎", audioSrc: "chapter5.mp4" },
+            { title: "hindi ako magaling sa salita, pero sana maramdaman mo kung gaano ka kahalaga sa’kin", text: "", audioSrc: "chapter6.mp4" },
+            { title: "Ang pang wakas sa mga malayang tula na ibinigkas ko", text: "", audioSrc: "chapter7.mp4" }
+        ];
+
+        let currentChapter = 0;
+
+        function loadChapter() {
+            
+            document.getElementById('chapter-title').innerText = poemChapters[currentChapter].title;
+            document.getElementById('chapter-text').innerText = poemChapters[currentChapter].text;
+            document.getElementById('chapter-progress').innerText = `Kabanata ${currentChapter + 1} of 7`;
+            
+          
+            const audioPlayer = document.getElementById('chapter-audio');
+            audioPlayer.src = poemChapters[currentChapter].audioSrc;
+            audioPlayer.load();
+            
+            
+            document.getElementById('btn-prev').style.visibility = currentChapter === 0 ? 'hidden' : 'visible';
+            
+            if(currentChapter === poemChapters.length - 1) {
+                document.getElementById('btn-next').classList.add('hidden');
+                document.getElementById('btn-to-video').classList.remove('hidden');
+            } else {
+                document.getElementById('btn-next').classList.remove('hidden');
+                document.getElementById('btn-to-video').classList.add('hidden');
+            }
+        }
+
+        function changeChapter(step) {
+            
+            document.getElementById('chapter-audio').pause();
+
+            currentChapter += step;
+            if(currentChapter < 0) currentChapter = 0;
+            if(currentChapter >= poemChapters.length) currentChapter = poemChapters.length - 1;
+            
+            const textContent = document.getElementById('chapter-text');
+            textContent.style.opacity = 0;
+            setTimeout(() => {
+                loadChapter();
+                textContent.style.opacity = 1;
+                textContent.style.transition = "opacity 0.4s ease";
+            }, 200);
+        }
+    </script>
+</body>
+</html>
